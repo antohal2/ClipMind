@@ -1,0 +1,576 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		05B1E5EEBAE930366AC343DC /* KeyboardShortcuts in Frameworks */ = {isa = PBXBuildFile; productRef = E9B8C784A9B4A1AAA33E21BD /* KeyboardShortcuts */; };
+		3DCEC7E3D62E43C1DAF2D0BC /* LMStudioClientTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 707B0F441787DE264B98875D /* LMStudioClientTests.swift */; };
+		BB0000002000000000000001 /* GeneralSettingsTab.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0000001000000000000001 /* GeneralSettingsTab.swift */; };
+		BB0000002000000000000002 /* ActionsSettingsTab.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0000001000000000000002 /* ActionsSettingsTab.swift */; };
+		BB0000002000000000000003 /* AdvancedSettingsTab.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0000001000000000000003 /* AdvancedSettingsTab.swift */; };
+		BB0000002000000000000004 /* OnboardingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0000001000000000000004 /* OnboardingView.swift */; };
+		BB0000002000000000000005 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = BB0000001000000000000005 /* Assets.xcassets */; };
+		57B52C9B68A358E6498B3B15 /* AppState.swift in Sources */ = {isa = PBXBuildFile; fileRef = F10ABCEC86BF4467DDCE3142 /* AppState.swift */; };
+		79726896E6D95BC6842209BE /* Settings.swift in Sources */ = {isa = PBXBuildFile; fileRef = ED2B3C6F6F3575D4AB816814 /* Settings.swift */; };
+		806145B41A7C5339F654B4B7 /* ActionPickerWindow.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2AF6CA1E35DD55989C32B5F /* ActionPickerWindow.swift */; };
+		8E7A31D7CEEE99DB9BB4C60C /* HotkeyService.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF608070652402211C3E4779 /* HotkeyService.swift */; };
+		A34DFE521D89F5C5CC5A5B64 /* MenuBarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E83ED03354DD7C771F40583F /* MenuBarView.swift */; };
+		A4742756B507A7B667052A00 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 13D7887553FB8EA367FCF3D6 /* SettingsView.swift */; };
+		B256710A131285D95EFA6940 /* LMStudioClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = B817430592E97C411B791941 /* LMStudioClient.swift */; };
+		B8D95321372EBFAC871327EB /* ChatMessage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5DABFCC4A85765D0426FF10C /* ChatMessage.swift */; };
+		B9D1C53FECAEA58294504ADA /* Action.swift in Sources */ = {isa = PBXBuildFile; fileRef = D959D957E2474E78C7560E49 /* Action.swift */; };
+		CB1CD614E099B2A7C3C9315E /* ResponseWindow.swift in Sources */ = {isa = PBXBuildFile; fileRef = CB8F542BBDA377EE7CAB7EE7 /* ResponseWindow.swift */; };
+		E3F44896E78331104B381806 /* DefaultActions.json in Resources */ = {isa = PBXBuildFile; fileRef = 0D7F722923B11F64BB904B40 /* DefaultActions.json */; };
+		E8F423885051678E40642B5E /* ClipMindApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8DF5A9435313B4D82D4A8D59 /* ClipMindApp.swift */; };
+		EF952D01C5A478D10545DE2A /* ClipboardService.swift in Sources */ = {isa = PBXBuildFile; fileRef = B5E043C181B6DC06B79A17A5 /* ClipboardService.swift */; };
+		F17901B9FF6B400F226AC7D3 /* ActionsStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6ED116D259C62A6B9B5919A1 /* ActionsStore.swift */; };
+		FDFD1191DD1C38DB7463F418 /* ClipMindTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F02565C80C4D708A05FFDD99 /* ClipMindTests.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		5BDDD8EEE78F7F18AD86F24B /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 5C174BC8F7E70EB2632F70F4 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = F4603E25DDE20D14CBECE875;
+			remoteInfo = ClipMind;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		0D7F722923B11F64BB904B40 /* DefaultActions.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = DefaultActions.json; sourceTree = "<group>"; };
+		13D7887553FB8EA367FCF3D6 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		5DABFCC4A85765D0426FF10C /* ChatMessage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChatMessage.swift; sourceTree = "<group>"; };
+		6ED116D259C62A6B9B5919A1 /* ActionsStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ActionsStore.swift; sourceTree = "<group>"; };
+		707B0F441787DE264B98875D /* LMStudioClientTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LMStudioClientTests.swift; sourceTree = "<group>"; };
+		8DF5A9435313B4D82D4A8D59 /* ClipMindApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClipMindApp.swift; sourceTree = "<group>"; };
+		8EB3FAD2DCAE5F4E00347288 /* ClipMind.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = ClipMind.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		A2AF6CA1E35DD55989C32B5F /* ActionPickerWindow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ActionPickerWindow.swift; sourceTree = "<group>"; };
+		A6E4A4AD7537A6295717721E /* ClipMindTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = ClipMindTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		AF608070652402211C3E4779 /* HotkeyService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HotkeyService.swift; sourceTree = "<group>"; };
+		B5E043C181B6DC06B79A17A5 /* ClipboardService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClipboardService.swift; sourceTree = "<group>"; };
+		B817430592E97C411B791941 /* LMStudioClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LMStudioClient.swift; sourceTree = "<group>"; };
+		CB8F542BBDA377EE7CAB7EE7 /* ResponseWindow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ResponseWindow.swift; sourceTree = "<group>"; };
+		D959D957E2474E78C7560E49 /* Action.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Action.swift; sourceTree = "<group>"; };
+		E83ED03354DD7C771F40583F /* MenuBarView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MenuBarView.swift; sourceTree = "<group>"; };
+		ED2B3C6F6F3575D4AB816814 /* Settings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Settings.swift; sourceTree = "<group>"; };
+		F02565C80C4D708A05FFDD99 /* ClipMindTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClipMindTests.swift; sourceTree = "<group>"; };
+		F10ABCEC86BF4467DDCE3142 /* AppState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppState.swift; sourceTree = "<group>"; };
+		BB0000001000000000000001 /* GeneralSettingsTab.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GeneralSettingsTab.swift; sourceTree = "<group>"; };
+		BB0000001000000000000002 /* ActionsSettingsTab.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ActionsSettingsTab.swift; sourceTree = "<group>"; };
+		BB0000001000000000000003 /* AdvancedSettingsTab.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AdvancedSettingsTab.swift; sourceTree = "<group>"; };
+		BB0000001000000000000004 /* OnboardingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingView.swift; sourceTree = "<group>"; };
+		BB0000001000000000000005 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		8C97BCD3EEDE63B50ED82E1E /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				05B1E5EEBAE930366AC343DC /* KeyboardShortcuts in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		35ED07E0D9B33A08A98D6AFF = {
+			isa = PBXGroup;
+			children = (
+				E111EC6C6AFDA266E2C6B079 /* App */,
+				A5F5D1821FBC91029EB7C3C1 /* ClipMindTests */,
+				D68CAE69872C7ECF0416206C /* Core */,
+				DA2FBD538FAD69352F8FF1F1 /* Models */,
+				5C6921394033A3DC2AF307F8 /* Resources */,
+				54FB96357F46BA39E64D79EA /* UI */,
+				F3DE53FA4307B4426DB2DA25 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		54FB96357F46BA39E64D79EA /* UI */ = {
+			isa = PBXGroup;
+			children = (
+				A2AF6CA1E35DD55989C32B5F /* ActionPickerWindow.swift */,
+				E83ED03354DD7C771F40583F /* MenuBarView.swift */,
+				BB0000001000000000000004 /* OnboardingView.swift */,
+				CB8F542BBDA377EE7CAB7EE7 /* ResponseWindow.swift */,
+				BB0000001000000000000061 /* Settings */,
+				13D7887553FB8EA367FCF3D6 /* SettingsView.swift */,
+			);
+			path = UI;
+			sourceTree = "<group>";
+		};
+		BB0000001000000000000061 /* Settings */ = {
+			isa = PBXGroup;
+			children = (
+				BB0000001000000000000001 /* GeneralSettingsTab.swift */,
+				BB0000001000000000000002 /* ActionsSettingsTab.swift */,
+				BB0000001000000000000003 /* AdvancedSettingsTab.swift */,
+			);
+			path = Settings;
+			sourceTree = "<group>";
+		};
+		5C6921394033A3DC2AF307F8 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				BB0000001000000000000005 /* Assets.xcassets */,
+				0D7F722923B11F64BB904B40 /* DefaultActions.json */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		A5F5D1821FBC91029EB7C3C1 /* ClipMindTests */ = {
+			isa = PBXGroup;
+			children = (
+				F02565C80C4D708A05FFDD99 /* ClipMindTests.swift */,
+				707B0F441787DE264B98875D /* LMStudioClientTests.swift */,
+			);
+			path = ClipMindTests;
+			sourceTree = "<group>";
+		};
+		D68CAE69872C7ECF0416206C /* Core */ = {
+			isa = PBXGroup;
+			children = (
+				6ED116D259C62A6B9B5919A1 /* ActionsStore.swift */,
+				B5E043C181B6DC06B79A17A5 /* ClipboardService.swift */,
+				AF608070652402211C3E4779 /* HotkeyService.swift */,
+				B817430592E97C411B791941 /* LMStudioClient.swift */,
+			);
+			path = Core;
+			sourceTree = "<group>";
+		};
+		DA2FBD538FAD69352F8FF1F1 /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				D959D957E2474E78C7560E49 /* Action.swift */,
+				5DABFCC4A85765D0426FF10C /* ChatMessage.swift */,
+				ED2B3C6F6F3575D4AB816814 /* Settings.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		E111EC6C6AFDA266E2C6B079 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				F10ABCEC86BF4467DDCE3142 /* AppState.swift */,
+				8DF5A9435313B4D82D4A8D59 /* ClipMindApp.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		F3DE53FA4307B4426DB2DA25 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				8EB3FAD2DCAE5F4E00347288 /* ClipMind.app */,
+				A6E4A4AD7537A6295717721E /* ClipMindTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		C505CA079699626DD47ED670 /* ClipMindTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 97DF9E5E35A515B2840AD1A8 /* Build configuration list for PBXNativeTarget "ClipMindTests" */;
+			buildPhases = (
+				660906D56DFE89002EB76AA2 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				BAEFB3864ADB21A8D2E35394 /* PBXTargetDependency */,
+			);
+			name = ClipMindTests;
+			packageProductDependencies = (
+			);
+			productName = ClipMindTests;
+			productReference = A6E4A4AD7537A6295717721E /* ClipMindTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		F4603E25DDE20D14CBECE875 /* ClipMind */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 04F892091D57076F46D3464C /* Build configuration list for PBXNativeTarget "ClipMind" */;
+			buildPhases = (
+				04D5ECBB726B71E914CE511E /* Sources */,
+				7E52DDDB78FA2298118D606C /* Resources */,
+				8C97BCD3EEDE63B50ED82E1E /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = ClipMind;
+			packageProductDependencies = (
+				E9B8C784A9B4A1AAA33E21BD /* KeyboardShortcuts */,
+			);
+			productName = ClipMind;
+			productReference = 8EB3FAD2DCAE5F4E00347288 /* ClipMind.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		5C174BC8F7E70EB2632F70F4 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+					C505CA079699626DD47ED670 = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Automatic;
+					};
+					F4603E25DDE20D14CBECE875 = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = C325F1D4EEB829FD55FC49BB /* Build configuration list for PBXProject "ClipMind" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 35ED07E0D9B33A08A98D6AFF;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				22A5316A72AD2F2E28BABD77 /* XCRemoteSwiftPackageReference "KeyboardShortcuts" */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = F3DE53FA4307B4426DB2DA25 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				F4603E25DDE20D14CBECE875 /* ClipMind */,
+				C505CA079699626DD47ED670 /* ClipMindTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		7E52DDDB78FA2298118D606C /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				BB0000002000000000000005 /* Assets.xcassets in Resources */,
+				E3F44896E78331104B381806 /* DefaultActions.json in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		04D5ECBB726B71E914CE511E /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B9D1C53FECAEA58294504ADA /* Action.swift in Sources */,
+				806145B41A7C5339F654B4B7 /* ActionPickerWindow.swift in Sources */,
+				BB0000002000000000000002 /* ActionsSettingsTab.swift in Sources */,
+				F17901B9FF6B400F226AC7D3 /* ActionsStore.swift in Sources */,
+				BB0000002000000000000003 /* AdvancedSettingsTab.swift in Sources */,
+				57B52C9B68A358E6498B3B15 /* AppState.swift in Sources */,
+				B8D95321372EBFAC871327EB /* ChatMessage.swift in Sources */,
+				E8F423885051678E40642B5E /* ClipMindApp.swift in Sources */,
+				EF952D01C5A478D10545DE2A /* ClipboardService.swift in Sources */,
+				BB0000002000000000000001 /* GeneralSettingsTab.swift in Sources */,
+				8E7A31D7CEEE99DB9BB4C60C /* HotkeyService.swift in Sources */,
+				B256710A131285D95EFA6940 /* LMStudioClient.swift in Sources */,
+				A34DFE521D89F5C5CC5A5B64 /* MenuBarView.swift in Sources */,
+				BB0000002000000000000004 /* OnboardingView.swift in Sources */,
+				CB1CD614E099B2A7C3C9315E /* ResponseWindow.swift in Sources */,
+				79726896E6D95BC6842209BE /* Settings.swift in Sources */,
+				A4742756B507A7B667052A00 /* SettingsView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		660906D56DFE89002EB76AA2 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				FDFD1191DD1C38DB7463F418 /* ClipMindTests.swift in Sources */,
+				3DCEC7E3D62E43C1DAF2D0BC /* LMStudioClientTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		BAEFB3864ADB21A8D2E35394 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = F4603E25DDE20D14CBECE875 /* ClipMind */;
+			targetProxy = 5BDDD8EEE78F7F18AD86F24B /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		3BFA54CBC46BDFD925BDA9F1 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = ClipMind.entitlements;
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_HARDENED_RUNTIME = YES;
+				INFOPLIST_FILE = Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.clipmind.app;
+				PRODUCT_NAME = ClipMind;
+				SDKROOT = macosx;
+				SWIFT_VERSION = 5.9;
+			};
+			name = Debug;
+		};
+		47C59EABE1C03401BA99BC84 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = ClipMind.entitlements;
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_HARDENED_RUNTIME = YES;
+				INFOPLIST_FILE = Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.clipmind.app;
+				PRODUCT_NAME = ClipMind;
+				SDKROOT = macosx;
+				SWIFT_VERSION = 5.9;
+			};
+			name = Release;
+		};
+		76EA24B9FC675E1719217EA8 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		8D32D79F6F36250E0F32A74C /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				DEVELOPMENT_TEAM = "";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@loader_path/../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.clipmind.tests;
+				SDKROOT = macosx;
+				SWIFT_VERSION = 5.9;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/ClipMind.app/Contents/MacOS/ClipMind";
+			};
+			name = Release;
+		};
+		B0F57935BDD2FEB31729C15B /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		C0A59EFA442BD8A8FF5699CD /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				DEVELOPMENT_TEAM = "";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@loader_path/../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.clipmind.tests;
+				SDKROOT = macosx;
+				SWIFT_VERSION = 5.9;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/ClipMind.app/Contents/MacOS/ClipMind";
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		04F892091D57076F46D3464C /* Build configuration list for PBXNativeTarget "ClipMind" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				3BFA54CBC46BDFD925BDA9F1 /* Debug */,
+				47C59EABE1C03401BA99BC84 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		97DF9E5E35A515B2840AD1A8 /* Build configuration list for PBXNativeTarget "ClipMindTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				C0A59EFA442BD8A8FF5699CD /* Debug */,
+				8D32D79F6F36250E0F32A74C /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		C325F1D4EEB829FD55FC49BB /* Build configuration list for PBXProject "ClipMind" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				76EA24B9FC675E1719217EA8 /* Debug */,
+				B0F57935BDD2FEB31729C15B /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		22A5316A72AD2F2E28BABD77 /* XCRemoteSwiftPackageReference "KeyboardShortcuts" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/sindresorhus/KeyboardShortcuts";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 2.0.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		E9B8C784A9B4A1AAA33E21BD /* KeyboardShortcuts */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 22A5316A72AD2F2E28BABD77 /* XCRemoteSwiftPackageReference "KeyboardShortcuts" */;
+			productName = KeyboardShortcuts;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = 5C174BC8F7E70EB2632F70F4 /* Project object */;
+}

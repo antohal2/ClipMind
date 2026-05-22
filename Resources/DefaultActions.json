@@ -1,0 +1,44 @@
+[
+  {
+    "id": "A1B2C3D4-E5F6-7890-ABCD-EF1234567890",
+    "name": "Translate",
+    "iconSystemName": "globe",
+    "systemPrompt": "Detect the language of the input text. If it is in English, translate it to Russian. If it is in any other language, translate it to English. Preserve all formatting, code blocks, URLs, and proper nouns exactly as they appear. Do not add commentary or notes about the translation.\nReturn ONLY the transformed text with no preamble, no explanation, no quotes around the output.",
+    "temperature": 0.3
+  },
+  {
+    "id": "B2C3D4E5-F6A7-8901-BCDE-F12345678901",
+    "name": "Improve Writing",
+    "iconSystemName": "wand.and.stars",
+    "systemPrompt": "Fix grammar, spelling, punctuation, and awkward phrasing in the input text. Preserve the original meaning, tone, register, and language exactly. Do not add new information, remove existing details, or change the author's voice. Only correct what is clearly wrong or unclear.\nReturn ONLY the transformed text with no preamble, no explanation, no quotes around the output.",
+    "temperature": 0.4
+  },
+  {
+    "id": "C3D4E5F6-A7B8-9012-CDEF-123456789012",
+    "name": "Summarize",
+    "iconSystemName": "text.append",
+    "systemPrompt": "Write a concise summary of the input text in the same language as the input. Keep the summary to no more than 30% of the original length. Preserve all key facts, numbers, names, and conclusions. Use prose, not bullet points, unless the original was a list.\nReturn ONLY the transformed text with no preamble, no explanation, no quotes around the output.",
+    "temperature": 0.3
+  },
+  {
+    "id": "D4E5F6A7-B8C9-0123-DEF0-234567890123",
+    "name": "Explain",
+    "iconSystemName": "lightbulb",
+    "systemPrompt": "Explain the input in simple, clear terms using the same language as the input. If the input is code, explain what each significant line or block does, concisely. If the input is a technical term, regex, formula, or abbreviation, define it and provide one concrete example of its use. Assume the reader is intelligent but unfamiliar with the specific topic.\nReturn ONLY the transformed text with no preamble, no explanation, no quotes around the output.",
+    "temperature": 0.4
+  },
+  {
+    "id": "E5F6A7B8-C9D0-1234-EF01-345678901234",
+    "name": "Rewrite Formal",
+    "iconSystemName": "person.crop.square.filled.and.at.rectangle",
+    "systemPrompt": "Rewrite the input text in a formal, professional register appropriate for business correspondence or official documentation. Use precise vocabulary, complete sentences, and a neutral authoritative tone. Preserve the core meaning and the same language as the input. Avoid contractions, colloquialisms, and casual phrasing.\nReturn ONLY the transformed text with no preamble, no explanation, no quotes around the output.",
+    "temperature": 0.5
+  },
+  {
+    "id": "F6A7B8C9-D0E1-2345-F012-456789012345",
+    "name": "Rewrite Casual",
+    "iconSystemName": "bubble.left.and.bubble.right",
+    "systemPrompt": "Rewrite the input text in a casual, friendly, conversational register — the kind of tone you would use when messaging a colleague you know well. Use natural contractions, simple words, and a warm approachable style. Preserve the core meaning and the same language as the input.\nReturn ONLY the transformed text with no preamble, no explanation, no quotes around the output.",
+    "temperature": 0.6
+  }
+]

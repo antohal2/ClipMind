@@ -1,0 +1,86 @@
+name: ClipMind
+options:
+  deploymentTarget:
+    macOS: "14.0"
+  groupSortPosition: none
+  defaultConfig: Debug
+  generateEmptyDirectories: false
+
+packages:
+  KeyboardShortcuts:
+    url: https://github.com/sindresorhus/KeyboardShortcuts
+    from: "2.0.0"
+
+schemes:
+  ClipMind:
+    build:
+      targets:
+        ClipMind: all
+    run:
+      config: Debug
+    test:
+      config: Debug
+      targets:
+        - ClipMindTests
+    profile:
+      config: Release
+    analyze:
+      config: Debug
+    archive:
+      config: Release
+
+targets:
+  ClipMind:
+    type: application
+    platform: macOS
+    deploymentTarget: "14.0"
+    sources:
+      - path: App
+      - path: Core
+      - path: Models
+      - path: UI
+      - path: Resources
+        buildPhase: resources
+    dependencies:
+      - package: KeyboardShortcuts
+        product: KeyboardShortcuts
+    info:
+      path: Info.plist
+      properties:
+        LSUIElement: YES
+        CFBundleDisplayName: ClipMind
+        NSAppTransportSecurity:
+          NSAllowsLocalNetworking: YES
+        LSApplicationCategoryType: public.app-category.productivity
+        NSHumanReadableCopyright: ""
+    entitlements:
+      path: ClipMind.entitlements
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.clipmind.app
+        PRODUCT_NAME: ClipMind
+        SWIFT_VERSION: "5.9"
+        MACOSX_DEPLOYMENT_TARGET: "14.0"
+        CODE_SIGN_STYLE: Automatic
+        CODE_SIGN_IDENTITY: "-"
+        DEVELOPMENT_TEAM: ""
+        CODE_SIGN_ENTITLEMENTS: ClipMind.entitlements
+        ENABLE_HARDENED_RUNTIME: YES
+
+  ClipMindTests:
+    type: bundle.unit-test
+    platform: macOS
+    deploymentTarget: "14.0"
+    sources:
+      - path: ClipMindTests
+    dependencies:
+      - target: ClipMind
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.clipmind.tests
+        GENERATE_INFOPLIST_FILE: YES
+        SWIFT_VERSION: "5.9"
+        MACOSX_DEPLOYMENT_TARGET: "14.0"
+        CODE_SIGN_STYLE: Automatic
+        CODE_SIGN_IDENTITY: "-"
+        DEVELOPMENT_TEAM: ""
