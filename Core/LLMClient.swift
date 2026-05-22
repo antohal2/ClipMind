@@ -1,8 +1,8 @@
 import Foundation
 import os
 
-/// Errors returned by the LM Studio API client.
-public enum LMStudioError: LocalizedError, Equatable {
+/// Errors returned by the LLM API client.
+public enum LLMError: LocalizedError, Equatable {
     case notReachable(underlying: String)
     case modelNotFound(String)
     case httpError(status: Int, body: String)
@@ -10,26 +10,25 @@ public enum LMStudioError: LocalizedError, Equatable {
     case emptyResponse
     case cancelled
 
-    /// A user-readable description of the failure.
     public var errorDescription: String? {
         switch self {
         case .notReachable(let underlying):
-            return "LM Studio is not reachable. \(underlying)"
+            return "Cannot reach the LLM provider. \(underlying)"
         case .modelNotFound(let model):
-            return "LM Studio could not find the model '\(model)'."
+            return "The LLM provider could not find the model '\(model)'."
         case .httpError(let status, let body):
-            return "LM Studio returned HTTP \(status). \(body)"
+            return "The LLM provider returned HTTP \(status). \(body)"
         case .decodingFailed(let message):
-            return "Failed to read the LM Studio response. \(message)"
+            return "Failed to read the LLM provider response. \(message)"
         case .emptyResponse:
-            return "LM Studio returned an empty response."
+            return "The LLM provider returned an empty response."
         case .cancelled:
-            return "The LM Studio request was cancelled."
+            return "The request was cancelled."
         }
     }
 }
 
-/// An OpenAI-compatible chat completion request for LM Studio.
+/// An OpenAI-compatible chat completion request.
 struct ChatCompletionRequest: Encodable {
     let model: String
     let messages: [ChatMessage]
@@ -38,18 +37,18 @@ struct ChatCompletionRequest: Encodable {
     let max_tokens: Int?
 }
 
-/// A single chat completion choice returned by LM Studio.
+/// A single chat completion choice returned by the provider.
 struct ChatCompletionChoice: Decodable {
     let message: ChatMessage
     let finish_reason: String?
 }
 
-/// The OpenAI-compatible chat completion response returned by LM Studio.
+/// The OpenAI-compatible chat completion response.
 struct ChatCompletionResponse: Decodable {
     let choices: [ChatCompletionChoice]
 }
 
-/// The OpenAI-compatible model list response returned by LM Studio.
+/// The OpenAI-compatible model list response.
 struct ModelListResponse: Decodable {
     struct Item: Decodable {
         let id: String
@@ -58,32 +57,40 @@ struct ModelListResponse: Decodable {
     let data: [Item]
 }
 
-/// A lightweight OpenAI-compatible HTTP client for local LM Studio.
+/// A lightweight OpenAI-compatible HTTP client that supports multiple providers.
 ///
-/// `baseURLProvider` and `timeoutProvider` are called per-request so that
-/// Settings changes take effect without restarting the app.
-actor LMStudioClient {
-    private let baseURLProvider: @Sendable () -> URL
+/// Closures are called per-request so that provider switches and settings changes
+/// take effect without restarting the app.
+actor LLMClient {
+    private let providerProvider: @Sendable () -> Provider
+    private let apiKeyProvider: @Sendable (UUID) -> String?
     private let timeoutProvider: @Sendable () -> TimeInterval
     private let session: URLSession
-    private let logger = Logger(subsystem: "com.clipmind.app", category: "LMStudioClient")
+    private let logger = Logger(subsystem: "com.clipmind.app", category: "LLMClient")
 
     init(
-        baseURLProvider: @Sendable @escaping () -> URL = { URL(string: "http://localhost:1234/v1")! },
-        timeoutProvider: @Sendable @escaping () -> TimeInterval = { 60 },
+        providerProvider: @Sendable @escaping () -> Provider,
+        apiKeyProvider: @Sendable @escaping (UUID) -> String?,
+        timeoutProvider: @Sendable @escaping () -> TimeInterval,
         session: URLSession = .clipMindDefault
     ) {
-        self.baseURLProvider = baseURLProvider
+        self.providerProvider = providerProvider
+        self.apiKeyProvider = apiKeyProvider
         self.timeoutProvider = timeoutProvider
         self.session = session
     }
 
-    /// Fetches available model identifiers from LM Studio.
+    /// Fetches available model identifiers from the active provider.
     func listModels() async throws -> [String] {
-        let url = baseURLProvider().appendingPathComponent("models")
+        let provider = providerProvider()
+        guard let baseURL = URL(string: provider.baseURL) else {
+            throw LLMError.notReachable(underlying: "Invalid base URL: \(provider.baseURL)")
+        }
+        let url = baseURL.appendingPathComponent("models")
         var request = URLRequest(url: url)
         request.httpMethod = "GET"
         request.timeoutInterval = timeoutProvider()
+        applyAuth(to: &request, providerID: provider.id)
 
         logger.debug("GET \(url.absoluteString, privacy: .public)")
 
@@ -105,7 +112,11 @@ actor LMStudioClient {
         temperature: Double,
         maxTokens: Int? = nil
     ) async throws -> String {
-        let url = baseURLProvider().appendingPathComponent("chat/completions")
+        let provider = providerProvider()
+        guard let baseURL = URL(string: provider.baseURL) else {
+            throw LLMError.notReachable(underlying: "Invalid base URL: \(provider.baseURL)")
+        }
+        let url = baseURL.appendingPathComponent("chat/completions")
         let completionRequest = ChatCompletionRequest(
             model: model,
             messages: [
@@ -122,6 +133,7 @@ actor LMStudioClient {
         request.setValue("application/json", forHTTPHeaderField: "Content-Type")
         request.httpBody = try JSONEncoder().encode(completionRequest)
         request.timeoutInterval = timeoutProvider()
+        applyAuth(to: &request, providerID: provider.id)
 
         logger.debug("POST \(url.absoluteString, privacy: .public)")
 
@@ -132,13 +144,20 @@ actor LMStudioClient {
             let content = decoded.choices.first?.message.content.trimmingCharacters(in: .whitespacesAndNewlines)
 
             guard let content, !content.isEmpty else {
-                throw LMStudioError.emptyResponse
+                throw LLMError.emptyResponse
             }
 
             return content
         } catch {
             throw mapError(error)
         }
+    }
+
+    // MARK: - Private
+
+    private func applyAuth(to request: inout URLRequest, providerID: UUID) {
+        guard let key = apiKeyProvider(providerID), !key.isEmpty else { return }
+        request.setValue("Bearer \(key)", forHTTPHeaderField: "Authorization")
     }
 
     private func validateHTTPResponse(data: Data, response: URLResponse, model: String?) throws {
@@ -156,10 +175,10 @@ actor LMStudioClient {
             if httpResponse.statusCode == 404,
                let model,
                body.localizedCaseInsensitiveContains("model") {
-                throw LMStudioError.modelNotFound(model)
+                throw LLMError.modelNotFound(model)
             }
 
-            throw LMStudioError.httpError(status: httpResponse.statusCode, body: body)
+            throw LLMError.httpError(status: httpResponse.statusCode, body: body)
         }
     }
 
@@ -167,26 +186,26 @@ actor LMStudioClient {
         do {
             return try JSONDecoder().decode(type, from: data)
         } catch {
-            throw LMStudioError.decodingFailed(error.localizedDescription)
+            throw LLMError.decodingFailed(error.localizedDescription)
         }
     }
 
     private func mapError(_ error: Error) -> Error {
-        if let lmStudioError = error as? LMStudioError {
-            return lmStudioError
+        if let llmError = error as? LLMError {
+            return llmError
         }
 
         if Task.isCancelled {
-            return LMStudioError.cancelled
+            return LLMError.cancelled
         }
 
         if let urlError = error as? URLError {
             switch urlError.code {
             case .cannotConnectToHost, .notConnectedToInternet, .timedOut, .cancelled:
                 if urlError.code == .cancelled {
-                    return LMStudioError.cancelled
+                    return LLMError.cancelled
                 }
-                return LMStudioError.notReachable(underlying: urlError.localizedDescription)
+                return LLMError.notReachable(underlying: urlError.localizedDescription)
             default:
                 break
             }
@@ -197,7 +216,7 @@ actor LMStudioClient {
 }
 
 extension URLSession {
-    /// The default URLSession used by ClipMind for LM Studio requests.
+    /// The default URLSession used by ClipMind for LLM requests.
     static let clipMindDefault: URLSession = {
         let configuration = URLSessionConfiguration.default
         configuration.timeoutIntervalForRequest = 60

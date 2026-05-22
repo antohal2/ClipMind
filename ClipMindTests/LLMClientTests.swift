@@ -2,7 +2,7 @@ import Foundation
 import XCTest
 @testable import ClipMind
 
-final class LMStudioClientTests: XCTestCase {
+final class LLMClientTests: XCTestCase {
     override func tearDown() {
         MockURLProtocol.requestHandler = nil
         MockURLProtocol.startHandler = nil
@@ -67,7 +67,7 @@ final class LMStudioClientTests: XCTestCase {
             )
         }
 
-        await assertThrowsLMStudioError(.emptyResponse) {
+        await assertThrowsLLMError(.emptyResponse) {
             _ = try await client.complete(
                 model: "test-model",
                 systemPrompt: "Prompt",
@@ -87,7 +87,7 @@ final class LMStudioClientTests: XCTestCase {
             )
         }
 
-        await assertThrowsLMStudioError(.modelNotFound("missing-model")) {
+        await assertThrowsLLMError(.modelNotFound("missing-model")) {
             _ = try await client.complete(
                 model: "missing-model",
                 systemPrompt: "Prompt",
@@ -103,7 +103,7 @@ final class LMStudioClientTests: XCTestCase {
             try Self.response(statusCode: 500, body: "server failed", request: request)
         }
 
-        await assertThrowsLMStudioError(.httpError(status: 500, body: "server failed")) {
+        await assertThrowsLLMError(.httpError(status: 500, body: "server failed")) {
             _ = try await client.complete(
                 model: "test-model",
                 systemPrompt: "Prompt",
@@ -127,13 +127,13 @@ final class LMStudioClientTests: XCTestCase {
                 temperature: 0.1
             )
             XCTFail("Expected decodingFailed")
-        } catch let error as LMStudioError {
+        } catch let error as LLMError {
             guard case .decodingFailed(let message) = error else {
                 return XCTFail("Expected decodingFailed, got \(error)")
             }
             XCTAssertFalse(message.isEmpty)
         } catch {
-            XCTFail("Expected LMStudioError, got \(error)")
+            XCTFail("Expected LLMError, got \(error)")
         }
     }
 
@@ -152,10 +152,10 @@ final class LMStudioClientTests: XCTestCase {
                 temperature: 0.1
             )
             XCTFail("Expected notReachable")
-        } catch let error as LMStudioError {
+        } catch let error as LLMError {
             XCTAssertEqual(error, .notReachable(underlying: urlError.localizedDescription))
         } catch {
-            XCTFail("Expected LMStudioError, got \(error)")
+            XCTFail("Expected LLMError, got \(error)")
         }
     }
 
@@ -217,15 +217,15 @@ final class LMStudioClientTests: XCTestCase {
         do {
             _ = try await task.value
             XCTFail("Expected cancelled")
-        } catch let error as LMStudioError {
+        } catch let error as LLMError {
             XCTAssertEqual(error, .cancelled)
         } catch {
-            XCTFail("Expected LMStudioError, got \(error)")
+            XCTFail("Expected LLMError, got \(error)")
         }
     }
 
     func test_errorDescriptions_areUserReadable() {
-        let errors: [LMStudioError] = [
+        let errors: [LLMError] = [
             .notReachable(underlying: "Connection refused"),
             .modelNotFound("missing-model"),
             .httpError(status: 500, body: "server failed"),
@@ -249,12 +249,100 @@ final class LMStudioClientTests: XCTestCase {
         XCTAssertFalse(configuration.waitsForConnectivity)
     }
 
-    private func makeClient() -> LMStudioClient {
+    // MARK: - Authorization header tests
+
+    func test_listModels_withAPIKey_sendsAuthorizationHeader() async throws {
+        let client = makeClient(apiKey: "my-secret-token")
+        MockURLProtocol.requestHandler = { request in
+            XCTAssertEqual(
+                request.value(forHTTPHeaderField: "Authorization"),
+                "Bearer my-secret-token"
+            )
+            return try Self.response(
+                statusCode: 200,
+                body: #"{"data":[{"id":"m1"}]}"#,
+                request: request
+            )
+        }
+
+        _ = try await client.listModels()
+    }
+
+    func test_listModels_withoutAPIKey_omitsAuthorizationHeader() async throws {
+        let client = makeClient(apiKey: nil)
+        MockURLProtocol.requestHandler = { request in
+            XCTAssertNil(request.value(forHTTPHeaderField: "Authorization"))
+            return try Self.response(
+                statusCode: 200,
+                body: #"{"data":[{"id":"m1"}]}"#,
+                request: request
+            )
+        }
+
+        _ = try await client.listModels()
+    }
+
+    func test_complete_withAPIKey_sendsAuthorizationHeader() async throws {
+        let client = makeClient(apiKey: "test-key-456")
+        MockURLProtocol.requestHandler = { request in
+            XCTAssertEqual(
+                request.value(forHTTPHeaderField: "Authorization"),
+                "Bearer test-key-456"
+            )
+            return try Self.response(
+                statusCode: 200,
+                body: #"{"choices":[{"message":{"role":"assistant","content":"OK"},"finish_reason":"stop"}]}"#,
+                request: request
+            )
+        }
+
+        _ = try await client.complete(
+            model: "test-model",
+            systemPrompt: "Sys",
+            userMessage: "User",
+            temperature: 0.5
+        )
+    }
+
+    func test_complete_withEmptyAPIKey_omitsAuthorizationHeader() async throws {
+        let client = makeClient(apiKey: "")
+        MockURLProtocol.requestHandler = { request in
+            XCTAssertNil(request.value(forHTTPHeaderField: "Authorization"))
+            return try Self.response(
+                statusCode: 200,
+                body: #"{"choices":[{"message":{"role":"assistant","content":"OK"},"finish_reason":"stop"}]}"#,
+                request: request
+            )
+        }
+
+        _ = try await client.complete(
+            model: "test-model",
+            systemPrompt: "Sys",
+            userMessage: "User",
+            temperature: 0.5
+        )
+    }
+
+    // MARK: - Helpers
+
+    private func makeClient(apiKey: String? = nil) -> LLMClient {
         let configuration = URLSessionConfiguration.ephemeral
         configuration.protocolClasses = [MockURLProtocol.self]
         let session = URLSession(configuration: configuration)
-        return LMStudioClient(
-            baseURLProvider: { URL(string: "http://localhost:1234/v1")! },
+        let providerID = UUID()
+        let provider = Provider(
+            id: providerID,
+            name: "Test",
+            type: .lmStudio,
+            baseURL: "http://localhost:1234/v1",
+            model: "test-model"
+        )
+        return LLMClient(
+            providerProvider: { provider },
+            apiKeyProvider: { _ in
+                guard let key = apiKey, !key.isEmpty else { return nil }
+                return key
+            },
             timeoutProvider: { 60 },
             session: session
         )
@@ -306,17 +394,17 @@ final class LMStudioClientTests: XCTestCase {
         return data
     }
 
-    private func assertThrowsLMStudioError(
-        _ expectedError: LMStudioError,
+    private func assertThrowsLLMError(
+        _ expectedError: LLMError,
         operation: () async throws -> Void
     ) async {
         do {
             try await operation()
             XCTFail("Expected \(expectedError)")
-        } catch let error as LMStudioError {
+        } catch let error as LLMError {
             XCTAssertEqual(error, expectedError)
         } catch {
-            XCTFail("Expected LMStudioError, got \(error)")
+            XCTFail("Expected LLMError, got \(error)")
         }
     }
 }

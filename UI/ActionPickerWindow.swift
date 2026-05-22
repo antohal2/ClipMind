@@ -39,6 +39,7 @@ final class ActionPickerWindowController: NSWindowController {
     func toggle(
         actions: [Action],
         clipboardText: String?,
+        activeProviderName: String?,
         onPick: @escaping (Action) -> Void
     ) {
         guard let panel = window else { return }
@@ -55,6 +56,7 @@ final class ActionPickerWindowController: NSWindowController {
         let contentView = ActionPickerView(
             actions: actions,
             clipboardText: clipboardText,
+            activeProviderName: activeProviderName,
             onPick: { [weak self] action in
                 self?.closeWithAnimation { onPick(action) }
             },
@@ -135,6 +137,7 @@ final class ActionPickerWindowController: NSWindowController {
 private struct ActionPickerView: View {
     let actions: [Action]
     let clipboardText: String?
+    let activeProviderName: String?
     let onPick: (Action) -> Void
     let onDismiss: () -> Void
 
@@ -225,25 +228,28 @@ private struct ActionPickerView: View {
     // MARK: Clipboard footer
 
     private var clipboardFooter: some View {
-        Group {
+        HStack(spacing: 8) {
             if showEmptyClipboardError {
                 Text("Clipboard is empty")
                     .font(.caption)
                     .foregroundStyle(.red)
-                    .padding(.horizontal, 12)
-                    .padding(.vertical, 8)
-                    .frame(maxWidth: .infinity, alignment: .leading)
             } else {
                 let preview = clipboardText.flatMap { $0.isEmpty ? nil : $0 }
-                Text("📋 " + (preview.map { String($0.prefix(80)) + ($0.count > 80 ? "…" : "") } ?? "Clipboard is empty"))
+                Text("📋 " + (preview.map { String($0.prefix(60)) + ($0.count > 60 ? "…" : "") } ?? "Clipboard is empty"))
                     .font(.caption)
                     .foregroundStyle(.secondary)
                     .lineLimit(1)
-                    .padding(.horizontal, 12)
-                    .padding(.vertical, 8)
-                    .frame(maxWidth: .infinity, alignment: .leading)
+            }
+            Spacer()
+            if let name = activeProviderName {
+                Text("via \(name)")
+                    .font(.caption)
+                    .foregroundStyle(.tertiary)
+                    .lineLimit(1)
             }
         }
+        .padding(.horizontal, 12)
+        .padding(.vertical, 8)
     }
 
     // MARK: Helpers

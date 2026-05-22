@@ -8,26 +8,32 @@
 
 /* Begin PBXBuildFile section */
 		05B1E5EEBAE930366AC343DC /* KeyboardShortcuts in Frameworks */ = {isa = PBXBuildFile; productRef = E9B8C784A9B4A1AAA33E21BD /* KeyboardShortcuts */; };
-		3DCEC7E3D62E43C1DAF2D0BC /* LMStudioClientTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 707B0F441787DE264B98875D /* LMStudioClientTests.swift */; };
-		BB0000002000000000000001 /* GeneralSettingsTab.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0000001000000000000001 /* GeneralSettingsTab.swift */; };
-		BB0000002000000000000002 /* ActionsSettingsTab.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0000001000000000000002 /* ActionsSettingsTab.swift */; };
-		BB0000002000000000000003 /* AdvancedSettingsTab.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0000001000000000000003 /* AdvancedSettingsTab.swift */; };
-		BB0000002000000000000004 /* OnboardingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0000001000000000000004 /* OnboardingView.swift */; };
-		BB0000002000000000000005 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = BB0000001000000000000005 /* Assets.xcassets */; };
+		354E9501F2C1EF640563E65C /* ProvidersStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3F9D408DED92FEEA09F2FFF2 /* ProvidersStore.swift */; };
 		57B52C9B68A358E6498B3B15 /* AppState.swift in Sources */ = {isa = PBXBuildFile; fileRef = F10ABCEC86BF4467DDCE3142 /* AppState.swift */; };
+		64F729C94F8EFEE14D175FD2 /* KeychainStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5E80DC67527EE61CB5EA05C1 /* KeychainStore.swift */; };
 		79726896E6D95BC6842209BE /* Settings.swift in Sources */ = {isa = PBXBuildFile; fileRef = ED2B3C6F6F3575D4AB816814 /* Settings.swift */; };
 		806145B41A7C5339F654B4B7 /* ActionPickerWindow.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2AF6CA1E35DD55989C32B5F /* ActionPickerWindow.swift */; };
 		8E7A31D7CEEE99DB9BB4C60C /* HotkeyService.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF608070652402211C3E4779 /* HotkeyService.swift */; };
+		91D4AD95C325B4F792569C63 /* KeychainStoreTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F4F7D4B71968059261042334 /* KeychainStoreTests.swift */; };
+		93203F680EBEF47601D43FE7 /* TestStatus.swift in Sources */ = {isa = PBXBuildFile; fileRef = D0DF7AA3F71111E052864DCA /* TestStatus.swift */; };
+		93E103C6A1F36742BDA096E5 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = E2804900C82C72C921D8CA8A /* Assets.xcassets */; };
+		96BB52F440EB9079CAEEFCA2 /* GeneralSettingsTab.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3BA2AA162BD671B988585FD4 /* GeneralSettingsTab.swift */; };
 		A34DFE521D89F5C5CC5A5B64 /* MenuBarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E83ED03354DD7C771F40583F /* MenuBarView.swift */; };
 		A4742756B507A7B667052A00 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 13D7887553FB8EA367FCF3D6 /* SettingsView.swift */; };
-		B256710A131285D95EFA6940 /* LMStudioClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = B817430592E97C411B791941 /* LMStudioClient.swift */; };
+		B3D2628939EDB0BB82C8AB5A /* ActionsSettingsTab.swift in Sources */ = {isa = PBXBuildFile; fileRef = ADF3001042868C15049F26A4 /* ActionsSettingsTab.swift */; };
+		B6EE29F51A36575D538A966B /* ProvidersSettingsTab.swift in Sources */ = {isa = PBXBuildFile; fileRef = B04E01D6382B5D96BBA01D51 /* ProvidersSettingsTab.swift */; };
+		B78D282917D9776065D66041 /* OnboardingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE7C92E1E0BAF8BB54CA96E6 /* OnboardingView.swift */; };
 		B8D95321372EBFAC871327EB /* ChatMessage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5DABFCC4A85765D0426FF10C /* ChatMessage.swift */; };
 		B9D1C53FECAEA58294504ADA /* Action.swift in Sources */ = {isa = PBXBuildFile; fileRef = D959D957E2474E78C7560E49 /* Action.swift */; };
+		C4F44537F93D0DD6201480CE /* Provider.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1205CE5C63F74622AAF23FCA /* Provider.swift */; };
 		CB1CD614E099B2A7C3C9315E /* ResponseWindow.swift in Sources */ = {isa = PBXBuildFile; fileRef = CB8F542BBDA377EE7CAB7EE7 /* ResponseWindow.swift */; };
 		E3F44896E78331104B381806 /* DefaultActions.json in Resources */ = {isa = PBXBuildFile; fileRef = 0D7F722923B11F64BB904B40 /* DefaultActions.json */; };
+		E64285987060F660F308E1AA /* LLMClientTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5799F855809126621FD1E0EE /* LLMClientTests.swift */; };
 		E8F423885051678E40642B5E /* ClipMindApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8DF5A9435313B4D82D4A8D59 /* ClipMindApp.swift */; };
+		EF5E6AE0B33395BFEAAD323E /* LLMClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = C6E8EDB9BE454E89CB2F70AC /* LLMClient.swift */; };
 		EF952D01C5A478D10545DE2A /* ClipboardService.swift in Sources */ = {isa = PBXBuildFile; fileRef = B5E043C181B6DC06B79A17A5 /* ClipboardService.swift */; };
 		F17901B9FF6B400F226AC7D3 /* ActionsStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6ED116D259C62A6B9B5919A1 /* ActionsStore.swift */; };
+		FD289D705B613222C4B50DF8 /* AdvancedSettingsTab.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9CE7410ABCC0ED11E8DD086E /* AdvancedSettingsTab.swift */; };
 		FDFD1191DD1C38DB7463F418 /* ClipMindTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F02565C80C4D708A05FFDD99 /* ClipMindTests.swift */; };
 /* End PBXBuildFile section */
 
@@ -43,28 +49,34 @@
 
 /* Begin PBXFileReference section */
 		0D7F722923B11F64BB904B40 /* DefaultActions.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = DefaultActions.json; sourceTree = "<group>"; };
+		1205CE5C63F74622AAF23FCA /* Provider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Provider.swift; sourceTree = "<group>"; };
 		13D7887553FB8EA367FCF3D6 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		3BA2AA162BD671B988585FD4 /* GeneralSettingsTab.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GeneralSettingsTab.swift; sourceTree = "<group>"; };
+		3F9D408DED92FEEA09F2FFF2 /* ProvidersStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProvidersStore.swift; sourceTree = "<group>"; };
+		5799F855809126621FD1E0EE /* LLMClientTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LLMClientTests.swift; sourceTree = "<group>"; };
 		5DABFCC4A85765D0426FF10C /* ChatMessage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChatMessage.swift; sourceTree = "<group>"; };
+		5E80DC67527EE61CB5EA05C1 /* KeychainStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeychainStore.swift; sourceTree = "<group>"; };
 		6ED116D259C62A6B9B5919A1 /* ActionsStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ActionsStore.swift; sourceTree = "<group>"; };
-		707B0F441787DE264B98875D /* LMStudioClientTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LMStudioClientTests.swift; sourceTree = "<group>"; };
 		8DF5A9435313B4D82D4A8D59 /* ClipMindApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClipMindApp.swift; sourceTree = "<group>"; };
 		8EB3FAD2DCAE5F4E00347288 /* ClipMind.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = ClipMind.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		9CE7410ABCC0ED11E8DD086E /* AdvancedSettingsTab.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AdvancedSettingsTab.swift; sourceTree = "<group>"; };
 		A2AF6CA1E35DD55989C32B5F /* ActionPickerWindow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ActionPickerWindow.swift; sourceTree = "<group>"; };
 		A6E4A4AD7537A6295717721E /* ClipMindTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = ClipMindTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		ADF3001042868C15049F26A4 /* ActionsSettingsTab.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ActionsSettingsTab.swift; sourceTree = "<group>"; };
 		AF608070652402211C3E4779 /* HotkeyService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HotkeyService.swift; sourceTree = "<group>"; };
+		B04E01D6382B5D96BBA01D51 /* ProvidersSettingsTab.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProvidersSettingsTab.swift; sourceTree = "<group>"; };
 		B5E043C181B6DC06B79A17A5 /* ClipboardService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClipboardService.swift; sourceTree = "<group>"; };
-		B817430592E97C411B791941 /* LMStudioClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LMStudioClient.swift; sourceTree = "<group>"; };
+		C6E8EDB9BE454E89CB2F70AC /* LLMClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LLMClient.swift; sourceTree = "<group>"; };
 		CB8F542BBDA377EE7CAB7EE7 /* ResponseWindow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ResponseWindow.swift; sourceTree = "<group>"; };
+		D0DF7AA3F71111E052864DCA /* TestStatus.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TestStatus.swift; sourceTree = "<group>"; };
 		D959D957E2474E78C7560E49 /* Action.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Action.swift; sourceTree = "<group>"; };
+		DE7C92E1E0BAF8BB54CA96E6 /* OnboardingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingView.swift; sourceTree = "<group>"; };
+		E2804900C82C72C921D8CA8A /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		E83ED03354DD7C771F40583F /* MenuBarView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MenuBarView.swift; sourceTree = "<group>"; };
 		ED2B3C6F6F3575D4AB816814 /* Settings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Settings.swift; sourceTree = "<group>"; };
 		F02565C80C4D708A05FFDD99 /* ClipMindTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClipMindTests.swift; sourceTree = "<group>"; };
 		F10ABCEC86BF4467DDCE3142 /* AppState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppState.swift; sourceTree = "<group>"; };
-		BB0000001000000000000001 /* GeneralSettingsTab.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GeneralSettingsTab.swift; sourceTree = "<group>"; };
-		BB0000001000000000000002 /* ActionsSettingsTab.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ActionsSettingsTab.swift; sourceTree = "<group>"; };
-		BB0000001000000000000003 /* AdvancedSettingsTab.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AdvancedSettingsTab.swift; sourceTree = "<group>"; };
-		BB0000001000000000000004 /* OnboardingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingView.swift; sourceTree = "<group>"; };
-		BB0000001000000000000005 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		F4F7D4B71968059261042334 /* KeychainStoreTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeychainStoreTests.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -97,28 +109,19 @@
 			children = (
 				A2AF6CA1E35DD55989C32B5F /* ActionPickerWindow.swift */,
 				E83ED03354DD7C771F40583F /* MenuBarView.swift */,
-				BB0000001000000000000004 /* OnboardingView.swift */,
+				DE7C92E1E0BAF8BB54CA96E6 /* OnboardingView.swift */,
 				CB8F542BBDA377EE7CAB7EE7 /* ResponseWindow.swift */,
-				BB0000001000000000000061 /* Settings */,
+				D203CCEA053A335F66F7B8FB /* Settings */,
 				13D7887553FB8EA367FCF3D6 /* SettingsView.swift */,
+				D0DF7AA3F71111E052864DCA /* TestStatus.swift */,
 			);
 			path = UI;
-			sourceTree = "<group>";
-		};
-		BB0000001000000000000061 /* Settings */ = {
-			isa = PBXGroup;
-			children = (
-				BB0000001000000000000001 /* GeneralSettingsTab.swift */,
-				BB0000001000000000000002 /* ActionsSettingsTab.swift */,
-				BB0000001000000000000003 /* AdvancedSettingsTab.swift */,
-			);
-			path = Settings;
 			sourceTree = "<group>";
 		};
 		5C6921394033A3DC2AF307F8 /* Resources */ = {
 			isa = PBXGroup;
 			children = (
-				BB0000001000000000000005 /* Assets.xcassets */,
+				E2804900C82C72C921D8CA8A /* Assets.xcassets */,
 				0D7F722923B11F64BB904B40 /* DefaultActions.json */,
 			);
 			path = Resources;
@@ -128,9 +131,21 @@
 			isa = PBXGroup;
 			children = (
 				F02565C80C4D708A05FFDD99 /* ClipMindTests.swift */,
-				707B0F441787DE264B98875D /* LMStudioClientTests.swift */,
+				F4F7D4B71968059261042334 /* KeychainStoreTests.swift */,
+				5799F855809126621FD1E0EE /* LLMClientTests.swift */,
 			);
 			path = ClipMindTests;
+			sourceTree = "<group>";
+		};
+		D203CCEA053A335F66F7B8FB /* Settings */ = {
+			isa = PBXGroup;
+			children = (
+				ADF3001042868C15049F26A4 /* ActionsSettingsTab.swift */,
+				9CE7410ABCC0ED11E8DD086E /* AdvancedSettingsTab.swift */,
+				3BA2AA162BD671B988585FD4 /* GeneralSettingsTab.swift */,
+				B04E01D6382B5D96BBA01D51 /* ProvidersSettingsTab.swift */,
+			);
+			path = Settings;
 			sourceTree = "<group>";
 		};
 		D68CAE69872C7ECF0416206C /* Core */ = {
@@ -139,7 +154,9 @@
 				6ED116D259C62A6B9B5919A1 /* ActionsStore.swift */,
 				B5E043C181B6DC06B79A17A5 /* ClipboardService.swift */,
 				AF608070652402211C3E4779 /* HotkeyService.swift */,
-				B817430592E97C411B791941 /* LMStudioClient.swift */,
+				5E80DC67527EE61CB5EA05C1 /* KeychainStore.swift */,
+				C6E8EDB9BE454E89CB2F70AC /* LLMClient.swift */,
+				3F9D408DED92FEEA09F2FFF2 /* ProvidersStore.swift */,
 			);
 			path = Core;
 			sourceTree = "<group>";
@@ -149,6 +166,7 @@
 			children = (
 				D959D957E2474E78C7560E49 /* Action.swift */,
 				5DABFCC4A85765D0426FF10C /* ChatMessage.swift */,
+				1205CE5C63F74622AAF23FCA /* Provider.swift */,
 				ED2B3C6F6F3575D4AB816814 /* Settings.swift */,
 			);
 			path = Models;
@@ -260,7 +278,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				BB0000002000000000000005 /* Assets.xcassets in Resources */,
+				93E103C6A1F36742BDA096E5 /* Assets.xcassets in Resources */,
 				E3F44896E78331104B381806 /* DefaultActions.json in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -274,21 +292,26 @@
 			files = (
 				B9D1C53FECAEA58294504ADA /* Action.swift in Sources */,
 				806145B41A7C5339F654B4B7 /* ActionPickerWindow.swift in Sources */,
-				BB0000002000000000000002 /* ActionsSettingsTab.swift in Sources */,
+				B3D2628939EDB0BB82C8AB5A /* ActionsSettingsTab.swift in Sources */,
 				F17901B9FF6B400F226AC7D3 /* ActionsStore.swift in Sources */,
-				BB0000002000000000000003 /* AdvancedSettingsTab.swift in Sources */,
+				FD289D705B613222C4B50DF8 /* AdvancedSettingsTab.swift in Sources */,
 				57B52C9B68A358E6498B3B15 /* AppState.swift in Sources */,
 				B8D95321372EBFAC871327EB /* ChatMessage.swift in Sources */,
 				E8F423885051678E40642B5E /* ClipMindApp.swift in Sources */,
 				EF952D01C5A478D10545DE2A /* ClipboardService.swift in Sources */,
-				BB0000002000000000000001 /* GeneralSettingsTab.swift in Sources */,
+				96BB52F440EB9079CAEEFCA2 /* GeneralSettingsTab.swift in Sources */,
 				8E7A31D7CEEE99DB9BB4C60C /* HotkeyService.swift in Sources */,
-				B256710A131285D95EFA6940 /* LMStudioClient.swift in Sources */,
+				64F729C94F8EFEE14D175FD2 /* KeychainStore.swift in Sources */,
+				EF5E6AE0B33395BFEAAD323E /* LLMClient.swift in Sources */,
 				A34DFE521D89F5C5CC5A5B64 /* MenuBarView.swift in Sources */,
-				BB0000002000000000000004 /* OnboardingView.swift in Sources */,
+				B78D282917D9776065D66041 /* OnboardingView.swift in Sources */,
+				C4F44537F93D0DD6201480CE /* Provider.swift in Sources */,
+				B6EE29F51A36575D538A966B /* ProvidersSettingsTab.swift in Sources */,
+				354E9501F2C1EF640563E65C /* ProvidersStore.swift in Sources */,
 				CB1CD614E099B2A7C3C9315E /* ResponseWindow.swift in Sources */,
 				79726896E6D95BC6842209BE /* Settings.swift in Sources */,
 				A4742756B507A7B667052A00 /* SettingsView.swift in Sources */,
+				93203F680EBEF47601D43FE7 /* TestStatus.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -297,7 +320,8 @@
 			buildActionMask = 2147483647;
 			files = (
 				FDFD1191DD1C38DB7463F418 /* ClipMindTests.swift in Sources */,
-				3DCEC7E3D62E43C1DAF2D0BC /* LMStudioClientTests.swift in Sources */,
+				91D4AD95C325B4F792569C63 /* KeychainStoreTests.swift in Sources */,
+				E64285987060F660F308E1AA /* LLMClientTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

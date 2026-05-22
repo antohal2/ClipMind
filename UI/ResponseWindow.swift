@@ -207,7 +207,7 @@ final class ResponseWindowController: NSWindowController {
             guard !Task.isCancelled else { return }
             vm.state = .success(result)
             playSoundIfEnabled("Tink")
-        } catch let error as LMStudioError {
+        } catch let error as LLMError {
             guard !Task.isCancelled else { return }
             if case .cancelled = error {
                 closeWithAnimation { }
@@ -238,18 +238,18 @@ final class ResponseWindowController: NSWindowController {
         }
     }
 
-    private func userFacingMessage(for error: LMStudioError, baseURL: String) -> String {
+    private func userFacingMessage(for error: LLMError, baseURL: String) -> String {
         switch error {
         case .notReachable:
-            return "Cannot reach LM Studio at \(baseURL). Is the server running? Open LM Studio → Developer tab → Start Server."
+            return "Cannot reach the LLM provider at \(baseURL). Is the server running?"
         case .modelNotFound(let model):
-            return "Model '\(model)' is not loaded in LM Studio. Open LM Studio and load a model."
+            return "Model '\(model)' was not found. Check the provider settings and select a loaded model."
         case .httpError(let status, _):
-            return "LM Studio returned HTTP \(status). Check the LM Studio console."
+            return "The LLM provider returned HTTP \(status). Check the server console."
         case .emptyResponse:
             return "The model returned an empty response. Try a different model or rephrase."
         case .decodingFailed:
-            return "Unexpected response format from LM Studio."
+            return "Unexpected response format from the LLM provider."
         case .cancelled:
             return ""
         }

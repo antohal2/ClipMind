@@ -8,6 +8,10 @@ struct MenuBarView: View {
         Button("Open Clipboard Assistant") { }
             .keyboardShortcut(KeyEquivalent(" "), modifiers: [.command, .shift])
         Divider()
+
+        providerMenu
+
+        Divider()
         Button("About ClipMind") {
             NSApp.activate(ignoringOtherApps: true)
             NSApp.orderFrontStandardAboutPanel(options: [
@@ -19,7 +23,7 @@ struct MenuBarView: View {
                 )
             ])
         }
-        Button("Check LM Studio Connection") {
+        Button("Check Connection") {
             Task {
                 do {
                     let models = try await appState.client.listModels()
@@ -50,11 +54,40 @@ struct MenuBarView: View {
             ActionPickerWindowController.shared.toggle(
                 actions: appState.actionsStore.actions,
                 clipboardText: clipboard,
+                activeProviderName: appState.providersStore.activeProvider.name,
                 onPick: { _ in }
             )
         }
 #endif
     }
+
+    // MARK: - Provider submenu
+
+    @ViewBuilder
+    private var providerMenu: some View {
+        let providers = appState.providersStore.providers
+        let activeID = appState.providersStore.activeProviderID
+
+        Menu("Provider") {
+            ForEach(providers) { provider in
+                Button {
+                    appState.providersStore.setActive(provider.id)
+                } label: {
+                    if provider.id == activeID {
+                        Label(provider.name, systemImage: "checkmark")
+                    } else {
+                        Text(provider.name)
+                    }
+                }
+            }
+            Divider()
+            SettingsLink {
+                Text("Manage Providers…")
+            }
+        }
+    }
+
+    // MARK: - Helpers
 
     private func showAlert(title: String, message: String) {
         let alert = NSAlert()

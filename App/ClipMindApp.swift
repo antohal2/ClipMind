@@ -6,7 +6,7 @@ private let logger = Logger(subsystem: "com.clipmind.app", category: "App")
 
 @main
 struct ClipMindApp: App {
-    @StateObject private var appState = AppState()
+    @StateObject private var appState: AppState
     private let hotkeyService: HotkeyService
 
     init() {
@@ -19,6 +19,7 @@ struct ClipMindApp: App {
             ActionPickerWindowController.shared.toggle(
                 actions: store.actionsStore.actions,
                 clipboardText: clipboard,
+                activeProviderName: store.providersStore.activeProvider.name,
                 onPick: { action in
                     Task { @MainActor in
                         let anchorFrame = ActionPickerWindowController.shared.window?.frame
@@ -32,24 +33,24 @@ struct ClipMindApp: App {
                             return
                         }
 
-                        let currentModel = UserDefaults.standard.string(forKey: SettingsKeys.currentModel) ?? ""
+                        let activeProvider = store.providersStore.activeProvider
+                        let currentModel = activeProvider.model
                         guard !currentModel.isEmpty else {
                             ResponseWindowController.shared.showError(
-                                "No model selected. Open Settings → Advanced and pick a model.",
+                                "No model selected. Open Settings → Providers, select a provider, test the connection, and pick a model.",
                                 anchorFrame: anchorFrame
                             )
                             return
                         }
 
-                        let baseURL = UserDefaults.standard.string(forKey: SettingsKeys.baseURL)
-                            ?? "http://localhost:1234/v1"
+                        let baseURL = activeProvider.baseURL
                         let text = clipboardText
                         let systemPrompt = action.systemPrompt
                         let temperature = action.temperature
                         let client = store.client
 
                         let makeTask: @Sendable () -> Task<String, Error> = {
-                            let model = UserDefaults.standard.string(forKey: SettingsKeys.currentModel) ?? ""
+                            let model = store.providersStore.activeProvider.model
                             return Task {
                                 try await client.complete(
                                     model: model,

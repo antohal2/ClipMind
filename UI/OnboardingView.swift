@@ -11,7 +11,7 @@ final class OnboardingWindowController: NSWindowController, NSWindowDelegate {
 
     private init() {
         let window = NSWindow(
-            contentRect: NSRect(x: 0, y: 0, width: 560, height: 460),
+            contentRect: NSRect(x: 0, y: 0, width: 560, height: 480),
             styleMask: [.titled, .closable, .fullSizeContentView],
             backing: .buffered,
             defer: false
@@ -59,8 +59,6 @@ final class OnboardingWindowController: NSWindowController, NSWindowDelegate {
     }
 
     private func pulseMenuBarIcon() {
-        // NSStatusBar.statusItems is not part of the public Swift API on macOS 26+.
-        // We locate the button via its NSWindow instead.
         for window in NSApp.windows {
             guard window.className.contains("StatusBar"),
                   let contentView = window.contentView,
@@ -95,8 +93,13 @@ struct OnboardingView: View {
     let onFinish: () -> Void
 
     @State private var currentStep = 1
-    @State private var testStatus = TestStatus.idle
     @State private var isAccessibilityGranted = AXIsProcessTrusted()
+
+    // Step 2 state
+    @State private var chosenType: ProviderType? = nil
+    @State private var remoteURL = ""
+    @State private var remoteAPIKey = ""
+    @State private var testStatus = TestStatus.idle
 
     var body: some View {
         VStack(spacing: 0) {
@@ -106,7 +109,7 @@ struct OnboardingView: View {
             Divider()
             footer
         }
-        .frame(width: 560, height: 460)
+        .frame(width: 560, height: 480)
         .onChange(of: currentStep) { _, newStep in
             onStepChange(newStep)
         }
@@ -142,7 +145,7 @@ struct OnboardingView: View {
                 .font(.largeTitle)
                 .bold()
 
-            Text("A menu bar assistant for your clipboard, powered by a local LLM running in LM Studio. Your text never leaves your machine.")
+            Text("A menu bar assistant for your clipboard, powered by an LLM server. Your text stays on your network.")
                 .multilineTextAlignment(.center)
                 .foregroundStyle(.secondary)
                 .padding(.horizontal, 40)
@@ -156,7 +159,7 @@ struct OnboardingView: View {
         .padding(40)
     }
 
-    // MARK: Step 2 — LM Studio
+    // MARK: Step 2 — Connect to LLM
 
     private var step2: some View {
         VStack(spacing: 20) {
@@ -164,45 +167,136 @@ struct OnboardingView: View {
                 .font(.system(size: 48))
                 .foregroundStyle(.tint)
 
-            Text("Connect to LM Studio")
+            Text("Connect to an LLM Server")
                 .font(.title)
                 .bold()
 
-            VStack(alignment: .leading, spacing: 12) {
-                HStack(alignment: .top, spacing: 8) {
-                    Text("1.").bold()
-                    HStack(spacing: 0) {
-                        Text("Download LM Studio from ")
-                        Link("lmstudio.ai", destination: URL(string: "https://lmstudio.ai")!)
-                    }
-                }
-                HStack(alignment: .top, spacing: 8) {
-                    Text("2.").bold()
-                    Text("Load a model — we recommend Qwen2.5-7B-Instruct")
-                }
-                HStack(alignment: .top, spacing: 8) {
-                    Text("3.").bold()
-                    Text("Open the Developer tab and click Start Server")
-                }
-            }
-            .frame(maxWidth: 400, alignment: .leading)
+            Text("ClipMind talks to an OpenAI-compatible LLM server. You can use a local one (LM Studio) or a remote one (Open WebUI).")
+                .multilineTextAlignment(.center)
+                .foregroundStyle(.secondary)
+                .padding(.horizontal, 20)
+                .fixedSize(horizontal: false, vertical: true)
 
-            HStack(spacing: 12) {
-                Button("Test Connection") { runConnectionTest() }
-                step2StatusView
+            if chosenType == nil {
+                providerTypePicker
+            } else if chosenType == .lmStudio {
+                lmStudioSetup
+            } else {
+                openWebUISetup
             }
 
             stepIndicator
 
             HStack {
-                Button("Skip") { currentStep = 3 }
+                if chosenType != nil {
+                    Button("Back") {
+                        chosenType = nil
+                        testStatus = .idle
+                    }
+                } else {
+                    Button("Skip") { currentStep = 3 }
+                }
                 Spacer()
                 Button("Next") { currentStep = 3 }
                     .buttonStyle(.borderedProminent)
+                    .disabled(chosenType == .openWebUI && !step2CanProceed)
             }
-            .frame(maxWidth: 400)
+            .frame(maxWidth: 440)
         }
         .padding(40)
+    }
+
+    private var step2CanProceed: Bool {
+        if case .success = testStatus { return true }
+        return false
+    }
+
+    private var providerTypePicker: some View {
+        HStack(spacing: 16) {
+            providerTypeButton(
+                title: "LM Studio",
+                subtitle: "Local, free",
+                icon: "desktopcomputer",
+                type: .lmStudio
+            )
+            providerTypeButton(
+                title: "Open WebUI",
+                subtitle: "Remote server",
+                icon: "network",
+                type: .openWebUI
+            )
+        }
+    }
+
+    private func providerTypeButton(title: String, subtitle: String, icon: String, type: ProviderType) -> some View {
+        Button {
+            chosenType = type
+            testStatus = .idle
+            if type == .lmStudio {
+                configureLocalProvider()
+            }
+        } label: {
+            VStack(spacing: 8) {
+                Image(systemName: icon)
+                    .font(.system(size: 32))
+                    .foregroundStyle(.tint)
+                Text(title)
+                    .font(.headline)
+                Text(subtitle)
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+            }
+            .frame(width: 150, height: 100)
+            .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 10))
+        }
+        .buttonStyle(.plain)
+    }
+
+    private var lmStudioSetup: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            HStack(alignment: .top, spacing: 8) {
+                Text("1.").bold()
+                HStack(spacing: 0) {
+                    Text("Download LM Studio from ")
+                    Link("lmstudio.ai", destination: URL(string: "https://lmstudio.ai")!)
+                }
+            }
+            HStack(alignment: .top, spacing: 8) {
+                Text("2.").bold()
+                Text("Load a model — we recommend Qwen2.5-7B-Instruct")
+            }
+            HStack(alignment: .top, spacing: 8) {
+                Text("3.").bold()
+                Text("Open the Developer tab and click Start Server")
+            }
+
+            HStack(spacing: 12) {
+                Button("Test Connection") { runLMStudioTest() }
+                step2StatusView
+            }
+            .padding(.top, 4)
+        }
+        .frame(maxWidth: 440, alignment: .leading)
+    }
+
+    private var openWebUISetup: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            TextField("Base URL (e.g. https://my-server.example.com/api)", text: $remoteURL)
+                .textFieldStyle(.roundedBorder)
+            SecureField("API Key (Bearer token)", text: $remoteAPIKey)
+                .textFieldStyle(.roundedBorder)
+
+            HStack(spacing: 12) {
+                Button("Test Connection") { runOpenWebUITest() }
+                step2StatusView
+            }
+            .padding(.top, 4)
+
+            Text("Connection required to continue.")
+                .font(.caption)
+                .foregroundStyle(.secondary)
+        }
+        .frame(maxWidth: 440, alignment: .leading)
     }
 
     @ViewBuilder
@@ -289,13 +383,87 @@ struct OnboardingView: View {
 
     // MARK: - Actions
 
-    private func runConnectionTest() {
+    private func configureLocalProvider() {
+        // Ensure there's at least the default LM Studio provider.
+        if appState.providersStore.providers.allSatisfy({ $0.type != .lmStudio }) {
+            let p = Provider(
+                id: UUID(),
+                name: "LM Studio (Local)",
+                type: .lmStudio,
+                baseURL: ProviderType.lmStudio.defaultBaseURL,
+                model: ""
+            )
+            appState.providersStore.add(p)
+            appState.providersStore.setActive(p.id)
+        } else if let local = appState.providersStore.providers.first(where: { $0.type == .lmStudio }) {
+            appState.providersStore.setActive(local.id)
+        }
+    }
+
+    private func runLMStudioTest() {
         testStatus = .testing
         Task {
             do {
                 let models = try await appState.client.listModels()
                 testStatus = .success(models.count)
-            } catch let error as LMStudioError {
+                // Auto-select first model if none chosen.
+                if let first = models.first {
+                    let active = appState.providersStore.activeProvider
+                    if active.model.isEmpty {
+                        var updated = active
+                        updated.model = first
+                        appState.providersStore.update(updated)
+                    }
+                }
+            } catch let error as LLMError {
+                testStatus = .failure(error.errorDescription ?? error.localizedDescription)
+            } catch {
+                testStatus = .failure(error.localizedDescription)
+            }
+        }
+    }
+
+    private func runOpenWebUITest() {
+        guard !remoteURL.isEmpty else {
+            testStatus = .failure("Enter a base URL first.")
+            return
+        }
+        testStatus = .testing
+        let url = remoteURL
+        let key = remoteAPIKey
+        let timeout = appState.settings.requestTimeout
+        Task {
+            let tempProvider = Provider(
+                id: UUID(),
+                name: "Open WebUI",
+                type: .openWebUI,
+                baseURL: url,
+                model: ""
+            )
+            let tempClient = LLMClient(
+                providerProvider: { tempProvider },
+                apiKeyProvider: { _ in key.isEmpty ? nil : key },
+                timeoutProvider: { timeout }
+            )
+            do {
+                let models = try await tempClient.listModels()
+                testStatus = .success(models.count)
+                // Create + activate an Open WebUI provider.
+                await MainActor.run {
+                    let newProvider = Provider(
+                        id: UUID(),
+                        name: "Open WebUI",
+                        type: .openWebUI,
+                        baseURL: url,
+                        model: models.first ?? ""
+                    )
+                    appState.providersStore.add(newProvider)
+                    if !key.isEmpty {
+                        appState.providersStore.setAPIKey(key, for: newProvider.id)
+                    }
+                    appState.providersStore.setActive(newProvider.id)
+                }
+            } catch let error as LLMError {
                 testStatus = .failure(error.errorDescription ?? error.localizedDescription)
             } catch {
                 testStatus = .failure(error.localizedDescription)
